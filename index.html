@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1.0" />
+  <title>SIT Campus Guide - Siddaganga Institute of Technology</title>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+    rel="stylesheet" />
+  <!-- Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <!-- Our Stylesheet -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+  <!-- =============================================
+       SPLASH SCREEN
+       Shows on first load with animated loader
+  ============================================== -->
+  <div id="splash">
+    <div class="sp-box">
+      <img src="sit-logo.png" alt="SIT" class="sp-logo" />
+      <h1>SIT Campus Guide</h1>
+      <p>Siddaganga Institute of Technology</p>
+      <div class="sp-track">
+        <div class="sp-fill"></div>
+      </div>
+      <p class="sp-tag">Work is Worship</p>
+    </div>
+  </div>
+
+  <!-- =============================================
+       NAVBAR - Fixed top navigation bar
+  ============================================== -->
+  <nav>
+    <div class="nav-wrap">
+      <a href="#" class="brand" onclick="show('home')">
+        <img src="sit-logo.png" alt="SIT" />
+        <span>SIT Campus Guide</span>
+      </a>
+      <button id="hamburger" onclick="toggleNav()"><i class="fas fa-bars"></i></button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#" onclick="show('home')" class="active" data-p="home"> <i class="fas fa-home"></i> Home</a></li>
+        <li><a href="#" onclick="show('departments')" data-p="departments"> <i class="fas fa-building"></i>
+            Departments</a></li>
+        <li><a href="#" onclick="show('gjcb')" data-p="gjcb"> <i class="fas fa-layer-group"></i> GJCB Block</a></li>
+        <li><a href="#" onclick="show('mappage')" data-p="mappage"> <i class="fas fa-map"></i> Campus Map</a></li>
+        <li><a href="#" onclick="show('clubs')" data-p="clubs"> <i class="fas fa-users"></i> Clubs</a></li>
+        <li><a href="#" onclick="show('facilities')" data-p="facilities"> <i class="fas fa-th-large"></i> Facilities</a>
+        </li>
+        <li><a href="#" onclick="show('tour')" data-p="tour"> <i class="fas fa-video"></i> Virtual Tour</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- =============================================
+       GLOBAL SEARCH BAR
+  ============================================== -->
+  <div id="gsearch">
+    <div class="gs-wrap">
+      <div class="gs-box">
+        <i class="fas fa-search"></i>
+        <input type="text" id="searchInput" placeholder="Search classroom, department, lab, facility..."
+          oninput="doSearch()" />
+        <button onclick="clearSearch()"><i class="fas fa-times"></i></button>
+      </div>
+      <div id="searchDrop"></div>
+    </div>
+  </div>
+
+  <main>
+
+    <!-- =========================================
+         SECTION 1: HOME
+    ========================================== -->
+    <section id="home" class="section active">
+      <div class="hero">
+        <div class="hero-ov"></div>
+        <div class="hero-body">
+          <div class="hero-badge"><i class="fas fa-award"></i> NAAC A++ Accredited</div>
+          <h1>Welcome to Siddaganga<br />Institute of Technology</h1>
+          <p class="hero-sub">Nurturing Excellence in Technical Education Since 1963 · Tumkur, Karnataka</p>
+          <div class="hero-btns">
+            <button class="btn btn-gold" onclick="show('mappage')"><i class="fas fa-map-marked-alt"></i> Campus
+              Map</button>
+            <button class="btn btn-gold" onclick="openChat()"> <i class="fas fa-robot"></i> Ask AI Assistant</button>
+            <button class="btn btn-gold" onclick="show('gjcb')"> <i class="fas fa-layer-group"></i> GJCB
+              Block</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="stats">
+        <div class="stat"><span class="stat-n">1963</span><span class="stat-l">Established</span></div>
+        <div class="stat"><span class="stat-n">20+</span> <span class="stat-l">Departments</span></div>
+        <div class="stat"><span class="stat-n">A++</span> <span class="stat-l">NAAC Grade</span></div>
+        <div class="stat"><span class="stat-n">Top 100</span><span class="stat-l">NIRF Ranking</span></div>
+        <div class="stat"><span class="stat-n">15000+</span><span class="stat-l">Students</span></div>
+      </div>
+
+      <div class="wrap">
+        <h2 class="sec-title"><i class="fas fa-compass"></i> How Can We Help You?</h2>
+        <p class="sec-sub">Navigate SIT campus with these quick links</p>
+        <div class="cards-grid">
+          <div class="qcard" onclick="show('departments')"><i class="fas fa-graduation-cap ci"></i>
+            <h3>Departments</h3>
+            <p>Explore all 20+ departments across Engineering, Science &amp; Management</p><span class="card-arr"><i
+                class="fas fa-arrow-right"></i></span>
+          </div>
+          <div class="qcard feat" onclick="show('gjcb')">
+            <div class="card-badge">1st Year Hub</div><i class="fas fa-layer-group ci"></i>
+            <h3>GJCB Block</h3>
+            <p>Detailed floor maps &amp; classroom guide for first-year students</p><span class="card-arr"><i
+                class="fas fa-arrow-right"></i></span>
+          </div>
+          <div class="qcard" onclick="show('mappage')"><i class="fas fa-map-marked-alt ci"></i>
+            <h3>Campus Map</h3>
+            <p>Interactive map with live GPS &amp; directions to any campus location</p><span class="card-arr"><i
+                class="fas fa-arrow-right"></i></span>
+          </div>
+          <div class="qcard" onclick="show('clubs')"><i class="fas fa-users ci"></i>
+            <h3>Clubs &amp; Activities</h3>
+            <p>Technical, cultural &amp; innovation clubs at SIT campus</p><span class="card-arr"><i
+                class="fas fa-arrow-right"></i></span>
+          </div>
+          <div class="qcard" onclick="show('facilities')"><i class="fas fa-th-large ci"></i>
+            <h3>Facilities</h3>
+            <p>Library, canteen, hostels, sports complex and more</p><span class="card-arr"><i
+                class="fas fa-arrow-right"></i></span>
+          </div>
+          <div class="qcard" onclick="show('tour')"><i class="fas fa-video ci"></i>
+            <h3>Virtual Tour</h3>
+            <p>Explore SIT campus through immersive virtual walkthroughs</p><span class="card-arr"><i
+                class="fas fa-arrow-right"></i></span>
+          </div>
+        </div>
+        <div class="welcome-box">
+          <div>
+            <h2><i class="fas fa-hand-paper"></i> New to SIT? We've Got You Covered!</h2>
+            <p>Our Smart AI Campus Guide helps you navigate SIT with ease. Ask our chatbot about any location, classroom
+              or facility!</p>
+            <button class="btn btn-gold" onclick="openChat()"><i class="fas fa-robot"></i> Chat with AI
+              Assistant</button>
+          </div>
+          <i class="fas fa-map-signs welcome-icon-big"></i>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================
+         SECTION 2: DEPARTMENTS
+    ========================================== -->
+    <section id="departments" class="section">
+      <div class="wrap">
+        <h2 class="sec-title"><i class="fas fa-building"></i> Departments</h2>
+        <p class="sec-sub">Explore all departments at Siddaganga Institute of Technology</p>
+        <div class="filter-bar">
+          <button class="fb on" onclick="filterDepts('all',this)">All</button>
+          <button class="fb" onclick="filterDepts('engineering',this)">Engineering</button>
+          <button class="fb" onclick="filterDepts('science',this)">Science</button>
+          <button class="fb" onclick="filterDepts('management',this)">Management</button>
+        </div>
+        <!-- JavaScript fills this div -->
+        <div class="dept-grid" id="deptGrid"></div>
+      </div>
+    </section>
+
+    <!-- Department Detail Modal Popup -->
+    <div class="modal-bg" id="deptModal">
+      <div class="modal-ov" onclick="closeDeptModal()"></div>
+      <div class="modal-box">
+        <button class="modal-close" onclick="closeDeptModal()"><i class="fas fa-times"></i></button>
+        <div id="deptModalBody"></div>
+      </div>
+    </div>
+
+    <!-- =========================================
+         SECTION 3: GJCB BLOCK
+    ========================================== -->
+    <section id="gjcb" class="section">
+      <div class="wrap">
+        <div class="gjcb-hdr">
+          <div class="card-badge"><i class="fas fa-star"></i> First Year Hub</div>
+          <h2 class="sec-title" style="justify-content:center;margin-top:10px"><i class="fas fa-layer-group"></i> GJCB
+            Block</h2>
+          <p class="sec-sub">Detailed floor-by-floor guide — find your classroom instantly</p>
+        </div>
+        <div class="gjcb-ov">
+          <div class="gjcb-ic"><i class="fas fa-map-marker-alt"></i>
+            <h4>Location</h4>
+            <p>Near Main Gate</p>
+          </div>
+          <div class="gjcb-ic"><i class="fas fa-layer-group"></i>
+            <h4>Floors</h4>
+            <p>Ground + 4 Floors</p>
+          </div>
+          <div class="gjcb-ic"><i class="fas fa-door-open"></i>
+            <h4>Classrooms</h4>
+            <p>30+ Rooms</p>
+          </div>
+          <div class="gjcb-ic"><i class="fas fa-stairs"></i>
+            <h4>Access</h4>
+            <p>2 Staircases + Ramp</p>
+          </div>
+          <div class="gjcb-ic"><i class="fas fa-clock"></i>
+            <h4>Open</h4>
+            <p>8 AM – 6 PM</p>
+          </div>
+        </div>
+        <div class="floor-tabs">
+          <button class="ftab on" onclick="showFloor('gf',this)">Ground Floor</button>
+          <button class="ftab" onclick="showFloor('f1',this)">1st Floor</button>
+          <button class="ftab" onclick="showFloor('f2',this)">2nd Floor</button>
+          <button class="ftab" onclick="showFloor('f3',this)">3rd Floor</button>
+          <button class="ftab" onclick="showFloor('f4',this)">4th Floor</button>
+        </div>
+        <!-- JavaScript fills this div -->
+        <div id="gjcbFloorContent"></div>
+      </div>
+    </section>
+
+    <!-- =========================================
+         SECTION 4: CAMPUS MAP
+    ========================================== -->
+    <section id="mappage" class="section">
+      <div class="wrap">
+        <h2 class="sec-title"><i class="fas fa-map"></i> SIT Tumkur Campus Map</h2>
+        <p class="sec-sub">Explore the SIT Tumkur campus map here — select any building or facility to show it on this page.</p>
+        <div class="map-ctrls">
+          <div class="map-sbox">
+            <i class="fas fa-search"></i>
+            <input type="text" id="mapSearch" placeholder="Search a location..." oninput="filterLocs()" />
+          </div>
+          <button class="btn btn-navy" onclick="getMyLoc()"><i class="fas fa-crosshairs"></i> My Location</button>
+        </div>
+        <div class="loc-pills" id="locPills"></div>
+        <div class="map-wrap">
+          <div class="map-frame">
+            <!-- SIT Tumkur satellite campus map embed -->
+            <iframe id="mapIframe"
+              src="https://maps.google.com/maps?q=13.3269794,77.1262445&t=k&z=18&output=embed"
+              allowfullscreen title="SIT Tumkur Satellite Map">
+            </iframe>
+          </div>
+          <div class="nav-panel">
+            <h4><i class="fas fa-route"></i> Navigation</h4>
+            <p class="nav-ph" id="navPh">📍 Select a destination below to see route &amp; walking directions.</p>
+            <div id="navDest" style="display:none"></div>
+          </div>
+        </div>
+        <h3 style="font-size:1rem;font-weight:700;color:var(--navy);margin-bottom:12px">
+          <i class="fas fa-map-pin" style="color:var(--gold)"></i> Campus Locations
+        </h3>
+        <div class="loc-list" id="locList"></div>
+      </div>
+    </section>
+
+    <!-- =========================================
+         SECTION 5: CLUBS
+    ========================================== -->
+    <section id="clubs" class="section">
+      <div class="wrap">
+        <h2 class="sec-title"><i class="fas fa-users"></i> Clubs &amp; Activities</h2>
+        <p class="sec-sub">Join a community, explore your passion, and grow beyond academics</p>
+        <div class="filter-bar">
+          <button class="fb on" onclick="filterClubs('all',this)">All Clubs</button>
+          <button class="fb" onclick="filterClubs('technical',this)"> <i class="fas fa-microchip"></i>
+            Technical</button>
+          <button class="fb" onclick="filterClubs('cultural',this)"> <i class="fas fa-music"></i> Cultural</button>
+          <button class="fb" onclick="filterClubs('innovation',this)"><i class="fas fa-lightbulb"></i>
+            Innovation</button>
+          <button class="fb" onclick="filterClubs('sports',this)"> <i class="fas fa-futbol"></i> Sports</button>
+        </div>
+        <div class="clubs-grid" id="clubsGrid"></div>
+      </div>
+    </section>
+
+    <!-- =========================================
+         SECTION 6: FACILITIES
+    ========================================== -->
+    <section id="facilities" class="section">
+      <div class="wrap">
+        <h2 class="sec-title"><i class="fas fa-th-large"></i> Campus Facilities</h2>
+        <p class="sec-sub">Everything you need for a comfortable campus life at SIT</p>
+        <div class="fac-grid" id="facGrid"></div>
+      </div>
+    </section>
+
+    <!-- =========================================
+         SECTION 7: VIRTUAL TOUR
+    ========================================== -->
+    <section id="tour" class="section">
+      <div class="wrap">
+        <h2 class="sec-title"><i class="fas fa-video"></i> Virtual Campus Tour</h2>
+        <p class="sec-sub">Explore SIT campus from wherever you are</p>
+        <div class="video-player-box" id="vpBox">
+          <div class="vp-head">
+            <h3 id="vpTitle">Now Playing</h3>
+            <button onclick="closeTour()"><i class="fas fa-times"></i></button>
+          </div>
+          <iframe id="vpFrame" src="" allowfullscreen title="Campus Tour"></iframe>
+        </div>
+        <div class="tour-grid">
+          <div class="tour-card big">
+            <div class="tour-thumb"
+              onclick="playTour('https://www.youtube.com/embed/6g4dkBF5anU','SIT Campus Overview')">
+              <i class="fas fa-play-circle play-btn"></i>
+              <div class="tour-ov">SIT Campus Overview Tour</div>
+            </div>
+            <div class="tour-info">
+              <h3>SIT Main Campus Walkthrough</h3>
+              <p>A complete walkthrough including all major buildings and facilities.</p>
+              <button class="btn btn-gold"
+                onclick="playTour('https://www.youtube.com/embed/6g4dkBF5anU','SIT Campus Overview')"><i
+                  class="fas fa-play"></i> Watch Tour</button>
+            </div>
+          </div>
+          <div class="tour-card">
+            <div class="tour-thumb sm"
+              onclick="playTour('https://www.youtube.com/embed/dQw4w9WgXcQ','GJCB Block Guide')">
+              <i class="fas fa-play-circle play-btn"></i>
+              <div class="tour-ov">GJCB Block Tour</div>
+            </div>
+            <div class="tour-info">
+              <h3>GJCB Block Floor Guide</h3>
+              <p>Perfect for first-year students finding their classrooms.</p>
+              <button class="btn btn-gold btn-sm"
+                onclick="playTour('https://www.youtube.com/embed/dQw4w9WgXcQ','GJCB Block Guide')"><i
+                  class="fas fa-play"></i> Watch</button>
+            </div>
+          </div>
+          <div class="tour-card">
+            <div class="tour-thumb sm"
+              onclick="playTour('https://www.youtube.com/embed/dQw4w9WgXcQ','Central Library')">
+              <i class="fas fa-play-circle play-btn"></i>
+              <div class="tour-ov">Central Library</div>
+            </div>
+            <div class="tour-info">
+              <h3>Central Library Tour</h3>
+              <p>One of the best technical libraries in Karnataka.</p>
+              <button class="btn btn-gold btn-sm"
+                onclick="playTour('https://www.youtube.com/embed/dQw4w9WgXcQ','Central Library')"><i
+                  class="fas fa-play"></i> Watch</button>
+            </div>
+          </div>
+        </div>
+        <div class="upload-sec">
+          <h3><i class="fas fa-upload"></i> Share a Campus Video</h3>
+          <p>Paste a YouTube link to add your own campus video.</p>
+          <div class="upload-row">
+            <input type="url" id="ytUrlInput" placeholder="https://www.youtube.com/watch?v=..." />
+            <button class="btn btn-navy" onclick="addCustomVideo()"><i class="fas fa-plus"></i> Add Video</button>
+          </div>
+          <div id="customVids"></div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="foot-inner">
+      <div class="foot-brand">
+        <img
+          src="https://upload.wikimedia.org/wikipedia/en/thumb/d/d1/Siddaganga_Institute_of_Technology_logo.png/200px-Siddaganga_Institute_of_Technology_logo.png"
+          alt="SIT" />
+        <div>
+          <h3>Siddaganga Institute of Technology</h3>
+          <p>Tumkur, Karnataka — Work is Worship</p>
+        </div>
+      </div>
+      <div class="foot-links">
+        <a href="https://sit.ac.in" target="_blank"><i class="fas fa-external-link-alt"></i> Official Website</a>
+        <span>|</span><span>Est. 1963</span><span>|</span><span>NAAC A++</span>
+      </div>
+      <p class="foot-copy">Smart AI Campus Guide — Helping students navigate SIT with ease</p>
+    </div>
+  </footer>
+
+  <!-- AI CHATBOT -->
+  <div id="chatbot-wrap">
+    <button id="chatbot-btn" onclick="toggleChat()">
+      <i class="fas fa-robot" id="chatIcon"></i>
+      <span class="notif" id="notifBadge">1</span>
+    </button>
+    <div id="chatbot-win">
+      <div class="cb-head">
+        <div class="cb-avatar"><i class="fas fa-robot"></i></div>
+        <div class="cb-head-info">
+          <h4>SIT Campus Assistant</h4><span class="cb-status"><i class="fas fa-circle"></i> Online</span>
+        </div>
+        <button onclick="toggleChat()"><i class="fas fa-times"></i></button>
+      </div>
+      <div class="cb-msgs" id="cbMsgs"></div>
+      <div class="cb-suggs">
+        <button onclick="quickMsg('Where is GJCB block?')">📍 GJCB</button>
+        <button onclick="quickMsg('Where is CSE department?')">🖥️ CSE</button>
+        <button onclick="quickMsg('Where is the library?')">📚 Library</button>
+        <button onclick="quickMsg('Where is the canteen?')">🍽️ Canteen</button>
+        <button onclick="quickMsg('What clubs are available?')">🎯 Clubs</button>
+        <button onclick="quickMsg('Where is the hostel?')">🏠 Hostel</button>
+      </div>
+      <div class="cb-input">
+        <input type="text" id="cbInput" placeholder="Ask about campus locations..."
+          onkeypress="if(event.key==='Enter') sendMsg()" />
+        <button class="cb-send" onclick="sendMsg()"><i class="fas fa-paper-plane"></i></button>
+      </div>
+      <div class="cb-foot">AI-powered · <a href="#">Add Gemini API Key for smarter responses</a></div>
+    </div>
+  </div>
+
+  <button id="btt" onclick="window.scrollTo({top:0,behavior:'smooth'})"><i class="fas fa-chevron-up"></i></button>
+  <div id="toast"></div>
+
+  <!-- Our JavaScript -->
+  <script src="script.js"></script>
+</body>
+
+</html>
